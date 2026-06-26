@@ -1,0 +1,598 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF VRYCKS UPDATE | Created by YEADI RAJ</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Premium Google Fonts for Ultra Clarity -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           ১. গ্লোবাল সিএসএস এবং রুট ভেরিয়েবলস
+           ========================================================================== */
+        :root {
+            --g-blue: rgba(66, 133, 244, 0.55);
+            --g-red: rgba(234, 67, 53, 0.55);
+            --g-yellow: rgba(251, 188, 5, 0.55);
+            --g-green: rgba(52, 168, 83, 0.55);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #1f2024;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* স্ক্রলবার স্টাইল */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 10px; }
+
+        /* ==========================================================================
+           ২. গুগল আরজিবি ডাইনামিক ব্যাকগ্রাউন্ড 
+           ========================================================================== */
+        .ambient-glow-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; background: #ffffff;
+            pointer-events: none;
+        }
+
+        .ambient-sphere {
+            position: absolute; border-radius: 50%;
+            filter: blur(85px); opacity: 0.65;
+            transform-origin: center;
+            animation: moveAmbientOrb 10s infinite alternate ease-in-out;
+            will-change: transform, filter;
+        }
+
+        .sphere-1 { width: 80vw; height: 80vw; max-width: 600px; background: var(--g-blue); top: -10%; left: -15%; animation-duration: 9s; }
+        .sphere-2 { width: 70vw; height: 70vw; max-width: 500px; background: var(--g-red); top: 30%; right: -20%; animation-duration: 11s; animation-delay: -1.5s; }
+        .sphere-3 { width: 60vw; height: 60vw; max-width: 450px; background: var(--g-yellow); bottom: -10%; left: 10%; animation-duration: 10s; animation-delay: -3s; }
+        .sphere-4 { width: 75vw; height: 75vw; max-width: 550px; background: var(--g-green); bottom: 10%; right: 10%; animation-duration: 13s; animation-delay: -5s; }
+
+        @keyframes moveAmbientOrb {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(40px, -40px) scale(1.15) rotate(15deg); filter: blur(95px); }
+            100% { transform: translate(-30px, 30px) scale(0.9) rotate(-10deg); }
+        }
+
+        /* ==========================================================================
+           ৩. প্রিমিয়াম গ্লাস কার্ড সেটিংস
+           ========================================================================== */
+        .glass-card-pro {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.06);
+            border-radius: 30px;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+        }
+
+        .btn-touch { transition: all 0.2s ease; }
+        .btn-touch:active { transform: scale(0.95); }
+
+        .page-creator-mark {
+            position: absolute; bottom: 15px; right: 20px;
+            font-size: 11px; font-weight: 900; color: rgba(0, 0, 0, 0.12);
+            letter-spacing: 1px; pointer-events: none; text-transform: uppercase;
+        }
+
+        /* কাস্টম মেসেজ অ্যালার্ট */
+        #customAlertBox {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(150%);
+            z-index: 10000; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #customAlertBox.show { transform: translateX(-50%) translateY(0); }
+
+        /* ইমেজ হোভার ইফেক্ট */
+        .update-img {
+            transition: transform 0.5s ease;
+        }
+        .update-img-container:hover .update-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased select-none">
+
+    <!-- ০. গুগল আরজিবি ব্যাকগ্রাউন্ড ইঞ্জিন -->
+    <div class="ambient-glow-wrapper" id="ambientEngine">
+        <div class="ambient-sphere sphere-1"></div>
+        <div class="ambient-sphere sphere-2"></div>
+        <div class="ambient-sphere sphere-3"></div>
+        <div class="ambient-sphere sphere-4"></div>
+    </div>
+
+    <!-- ১. স্লিম ও প্রফেশনাল ফিক্সড হেডার -->
+    <header id="mainDynamicHeader" class="fixed top-0 left-0 w-full z-50 transition-transform duration-300 transform translate-y-0">
+        <div class="mx-auto max-w-xl px-4 pt-3 pb-2">
+            <div class="glass-card-pro px-4 py-2.5 flex justify-between items-center rounded-full !border-white/90 shadow-md">
+                
+                <!-- প্রফেশনাল লোগো এবং ক্রিয়েটর ব্র্যান্ডিং -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-500 via-red-500 to-yellow-500 p-[2px] shadow-md animate-pulse">
+                        <div class="w-full h-full bg-black rounded-full flex items-center justify-center">
+                            <span class="font-black text-xs text-white">VRX</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-[13px] font-black tracking-tight text-gray-950 leading-none">FF VRYCKS UPDATE</h1>
+                        <span class="text-[9px] font-bold text-blue-600 uppercase tracking-wider">Created by YEADI RAJ</span>
+                    </div>
+                </div>
+
+                <!-- ওয়ান-ক্লিক ল্যাঙ্গুয়েজ চেঞ্জার -->
+                <button id="langSwitcherBtn" onclick="toggleTranslationSystem()" class="flex items-center gap-1 bg-gray-100 hover:bg-gray-200 text-gray-900 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border border-gray-200 btn-touch shadow-sm">
+                    <i class="fa-solid fa-language text-blue-500 text-xs"></i>
+                    <span id="labelLangBtn">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         ২. মূল মোবাইল স্ক্রলিং পোর্টাল
+         ========================================================================== -->
+    <main class="mx-auto max-w-xl px-4 pt-24 pb-20 space-y-8">
+
+        <!-- ৩. হিরো ব্যানার - ফার্স্ট অন-স্ক্রিন ইমপ্যাক্ট -->
+        <section class="glass-card-pro p-3 border-t-4 border-t-red-500 overflow-hidden relative shadow-lg">
+            
+            <div class="page-creator-mark">Authored by YEADI RAJ</div>
+            
+            <!-- ৯তম বার্ষিকী স্পেশাল ব্যানার ইমেজ -->
+            <div class="w-full aspect-[16/9] rounded-[24px] bg-gray-900 relative overflow-hidden flex flex-col justify-end p-6 shadow-inner update-img-container">
+                
+                <!-- এখানে মেইন ব্যানারের আসল ছবি বসাবে -->
+                <img src="https://placehold.co/800x450/111827/ffffff?text=Main+Banner+Image+Here" alt="Main Banner" class="absolute inset-0 w-full h-full object-cover update-img opacity-60">
+
+                <div class="relative z-10">
+                    <span class="px-2.5 py-0.5 bg-red-600 text-white font-black text-[9px] rounded-md tracking-widest uppercase w-max mb-2 shadow-md inline-block">OFFICIAL NEWS</span>
+                    <h2 id="heroMainTitle" class="text-2xl md:text-3xl font-black text-white leading-tight drop-shadow-md">
+                        Free Fire 9th Anniversary<br>
+                        <span class="text-yellow-400">মেগা আপডেটস এখানে!</span>
+                    </h2>
+                    <p class="text-[9px] text-gray-200 font-bold mt-1.5 tracking-wider">CREATED BY YEADI RAJ • YOUTUBE: MR VRYCKS YR</p>
+                </div>
+            </div>
+
+            <!-- বড় ও সুস্পষ্ট বাংলা রিডিং কন্টেন্ট -->
+            <div class="p-4 text-center">
+                <p id="heroMainBody" class="text-base md:text-lg text-gray-700 leading-relaxed font-bold">
+                    হ্যালো গেমার্স! ফ্রি ফায়ারের নতুন ওবি আপডেটের একদম রিয়েল এবং অফিশিয়াল সমস্ত পরিবর্তন নিয়ে চলে এলাম আমি <span class="text-red-500 font-extrabold">YEADI RAJ</span>। কোনো ফেক বা ভুল তথ্য নয়, সম্পূর্ণ প্রুফ এবং রিয়াল ডেটা সহ ৯তম বার্ষিকীর সমস্ত মেগা আপডেট নিচে বড় বড় পয়েন্ট ও ছবির সাহায্যে বুঝিয়ে দেওয়া হলো। স্ক্রল করে সব দেখে নাও এখনই!
+                </p>
+            </div>
+        </section>
+
+        <!-- ৪. আল্ট্রা-সিম্পল ওবি গান ড্যামেজ ক্যালকুলেটর -->
+        <section class="glass-card-pro p-5 border-2 border-blue-400/50 relative shadow-md">
+            <div class="page-creator-mark">YEADI RAJ DATA</div>
+            
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 text-md shadow-inner"><i class="fa-solid fa-calculator"></i></span>
+                <h3 id="calcHeader" class="text-base font-extrabold text-gray-900">গান ড্যামেজ কম্পারিজন (Simple Simulator)</h3>
+            </div>
+            <p id="calcSub" class="text-xs text-gray-500 mb-4 font-bold">নিচের যেকোনো একটি গান সিলেক্ট করে ওবি আপডেটের আগের ও পরের লাইভ ড্যামেজ তুলনা করো!</p>
+
+            <div class="space-y-4">
+                <!-- গান সিলেকশন ড্রপডাউন -->
+                <div>
+                    <select id="calculatorWeapon" onchange="runSimpleDamageCalculation()" class="w-full text-xs font-bold px-3 py-3.5 rounded-xl border border-gray-200 outline-none bg-white btn-touch shadow-sm text-center">
+                        <option value="parafal">Parafal (Awakened AR)</option>
+                        <option value="aug">AUG-II (OB Buffed AR)</option>
+                        <option value="mp40">MP40 (Balanced SMG)</option>
+                    </select>
+                </div>
+
+                <!-- নতুন বনাম আগের ড্যামেজ তুলনামূলক কার্ডস -->
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="bg-gray-50 border border-gray-200 p-3.5 rounded-2xl text-center">
+                        <span class="block text-[9px] text-gray-400 font-black uppercase tracking-wider" id="labelOldDamage">আগের ড্যামেজ</span>
+                        <span class="text-2xl font-black text-gray-500" id="oldDmgDisplay">42</span>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 p-3.5 rounded-2xl text-center shadow-sm">
+                        <span class="block text-[9px] text-green-600 font-black uppercase tracking-wider" id="labelNewDamage">নতুন ড্যামেজ</span>
+                        <span class="text-3xl font-black text-green-700" id="newDmgDisplay">48</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৫. মেগা আপডেট ১ - নতুন ৩ডি লবি -->
+        <section class="glass-card-pro p-5 overflow-hidden relative">
+            <div class="page-creator-mark">YEADI RAJ ORIGINAL</div>
+            
+            <div class="mb-4">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-md shadow-inner"><i class="fa-solid fa-gamepad"></i></span>
+                    <div>
+                        <span class="text-[9px] font-black text-blue-500 uppercase tracking-widest">Update Point 01</span>
+                        <h3 id="up1Title" class="text-lg font-black text-gray-900 leading-tight">নতুন ৩ডি পার্টি লবি এবং সোশ্যাল হাব</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৩ডি লবির আসল স্ক্রিনশট বসানোর জায়গা -->
+            <div class="w-full aspect-[21/9] rounded-2xl bg-gray-900 relative overflow-hidden mb-4 border border-blue-500/10 shadow-inner update-img-container">
+                
+                <!-- *** তোমার আসল ৩ডি লবির ছবি এখানে বসাবে (src এর ভেতরে লিংক বা নাম দিবে) *** -->
+                <img src="https://placehold.co/800x350/1e3a8a/ffffff?text=3D+Lobby+Screenshot+Here" alt="3D Lobby" class="w-full h-full object-cover update-img">
+                
+                <span class="absolute bottom-3 right-3 bg-black/70 text-[8px] text-white px-2.5 py-1 rounded-md font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">3D Lobby Preview</span>
+            </div>
+
+            <div class="space-y-4">
+                <p id="up1Body" class="text-base md:text-lg text-gray-700 leading-relaxed font-bold text-justify">
+                    গ্রুপ বা সোলো ম্যাচের পুরনো বোরিং লবিকে এবার চিরতরে বিদায় জানান! ৯তম বার্ষিকী উপলক্ষে ফ্রি ফায়ার নিয়ে এসেছে সম্পূর্ণ ইন্টারেক্টিভ ৩ডি লবি (3D Lobby Hub)। এখানে ম্যাচের আগে গেমাররা নিজেদের ক্যারেক্টার নিয়ে অবাধে হেঁটে ঘুরে বেড়াতে পারবে এবং বন্ধুদের সাথে বিভিন্ন রিয়েল-টাইম ড্যান্স মিনি-গেম খেলতে পারবে।
+                </p>
+                <div class="bg-blue-50/50 rounded-2xl p-4 border border-blue-100 shadow-inner">
+                    <ul id="up1PointsList" class="space-y-3.5 text-sm text-gray-800 font-bold">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> লবির ভেতরে নতুন ড্যান্স ফ্লোর জোনে গিয়ে বন্ধুদের সাথে রিয়েল-টাইম সিঙ্ক ইমোট দেওয়ার ব্যবস্থা।</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> লবির ভেতর মেমোরি কয়েন টোকেন কুড়িয়ে নিয়ে ফ্রিতে অ্যানিভার্সারি রিওয়ার্ড নেওয়ার সুযোগ।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৬. মেগা আপডেট ২ - অস্ত্রের পরিবর্তন -->
+        <section class="glass-card-pro p-5 overflow-hidden relative">
+            <div class="page-creator-mark">MR VRYCKS YR DESIGN</div>
+            
+            <div class="mb-4">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-red-50 flex items-center justify-center text-red-600 text-md shadow-inner"><i class="fa-solid fa-gun"></i></span>
+                    <div>
+                        <span class="text-[9px] font-black text-red-500 uppercase tracking-widest">Update Point 02</span>
+                        <h3 id="up2Title" class="text-lg font-black text-gray-900 leading-tight">অস্ত্রের মেগা পরিবর্তন এবং গান ব্যালেন্সিং</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- গানের আসল স্ক্রিনশট বসানোর জায়গা -->
+            <div class="w-full aspect-[21/9] rounded-2xl bg-gray-900 relative overflow-hidden mb-4 border border-red-500/10 shadow-inner update-img-container">
+                
+                <!-- *** তোমার গানের আপডেট ছবি এখানে বসাবে *** -->
+                <img src="https://placehold.co/800x350/7f1d1d/ffffff?text=Weapon+Update+Screenshot+Here" alt="Weapon Update" class="w-full h-full object-cover update-img">
+                
+                <span class="absolute bottom-3 right-3 bg-black/70 text-[8px] text-white px-2.5 py-1 rounded-md font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">Weapon Preview</span>
+            </div>
+
+            <div class="space-y-4">
+                <p id="up2Body" class="text-base md:text-lg text-gray-700 leading-relaxed font-bold text-justify">
+                    এই ওবি আপডেটে গেমপ্লেকে আরও ফেয়ার এবং ব্যালেন্সড করার জন্য অস্ত্রের মেটা সিস্টেমে বড় ধরনের পরিবর্তন আনা হয়েছে। বিশেষ করে প্যারাফাল গানটিকে এখন এওয়াকেন করা যাবে, যার কারণে ক্লোজ রেঞ্জে এটি গেমের অন্যতম মেটা গান হতে যাচ্ছে।
+                </p>
+                <div class="bg-red-50/50 rounded-2xl p-4 border border-red-100 shadow-inner">
+                    <ul id="up2PointsList" class="space-y-3.5 text-sm text-gray-800 font-bold">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>Parafal (Awakened):</strong> পরপর ৩টি শট বডিতে লাগলে ৪র্থ শটটি এনিমিকে ডাবল ড্যামেজ আউটপুট দেবে।</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>AUG-II:</strong> লং রেঞ্জে ড্যামেজ ৫% বাড়ানো হয়েছে এবং বুলেট স্প্রে কমানো হয়েছে।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৭. মেগা আপডেট ৩ - রাইডেনের নতুন মেটা স্কিল -->
+        <section class="glass-card-pro p-5 overflow-hidden relative">
+            <div class="page-creator-mark">DESIGNED BY RAJ</div>
+            
+            <div class="mb-4">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-yellow-50 flex items-center justify-center text-yellow-600 text-md shadow-inner"><i class="fa-solid fa-user-shield"></i></span>
+                    <div>
+                        <span class="text-[9px] font-black text-yellow-500 uppercase tracking-widest">Update Point 03</span>
+                        <h3 id="up3Title" class="text-lg font-black text-gray-900 leading-tight">নতুন ক্যারেক্টার রাইডেন এবং মেটা স্কিল বুস্ট</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ক্যারেক্টারের আসল স্ক্রিনশট বসানোর জায়গা -->
+            <div class="w-full aspect-[21/9] rounded-2xl bg-gray-900 relative overflow-hidden mb-4 border border-yellow-500/10 shadow-inner update-img-container">
+                
+                <!-- *** ক্যারেক্টারের আপডেট ছবি এখানে বসাবে *** -->
+                <img src="https://placehold.co/800x350/78350f/ffffff?text=Character+Update+Screenshot+Here" alt="Ryden Update" class="w-full h-full object-cover update-img">
+                
+                <span class="absolute bottom-3 right-3 bg-black/70 text-[8px] text-white px-2.5 py-1 rounded-md font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">Skill Update Preview</span>
+            </div>
+
+            <div class="space-y-4">
+                <p id="up3Body" class="text-base md:text-lg text-gray-700 leading-relaxed font-bold text-justify">
+                    স্কিল কম্বিনেশনে বৈপ্লবিক পরিবর্তন আনতে নতুন ক্যারেক্টার রাইডেন (Ryden) এর মেটা স্কিলকে সম্পূর্ণ বুস্ট করা হয়েছে। এর স্পাইডার রোবট এখন দ্রুত এনিমি ট্র্যাক করে তাদের মুভমেন্ট ৫ সেকেন্ডের জন্য জ্যাম করে দেবে।
+                </p>
+                <div class="bg-yellow-50/50 rounded-2xl p-4 border border-yellow-100 shadow-inner">
+                    <ul id="up3PointsList" class="space-y-3.5 text-sm text-gray-800 font-bold">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> স্পাইডার ট্র্যাপ এখন ৩ মিটার দূর থেকে স্বয়ংক্রিয়ভাবে লক করতে পারবে।</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> এনিমিদের লকড ডাউন ডিউরেশন ৩ সেকেন্ড থেকে বাড়িয়ে ৫ সেকেন্ড করা হয়েছে।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৮. মেগা আপডেট ৪ - নেক্সটেরা ২.০ -->
+        <section class="glass-card-pro p-5 overflow-hidden relative">
+            <div class="page-creator-mark">YEADI RAJ MAPS</div>
+            
+            <div class="mb-4">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-green-50 flex items-center justify-center text-green-600 text-md shadow-inner"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <div>
+                        <span class="text-[9px] font-black text-green-500 uppercase tracking-widest">Update Point 04</span>
+                        <h3 id="up4Title" class="text-lg font-black text-gray-900 leading-tight">নেক্সটেরা ২.০ ম্যাপ এবং ওপেন কভার বুস্ট</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ম্যাপের আসল স্ক্রিনশট বসানোর জায়গা -->
+            <div class="w-full aspect-[21/9] rounded-2xl bg-gray-900 relative overflow-hidden mb-4 border border-green-500/10 shadow-inner update-img-container">
+                
+                <!-- *** ম্যাপের আপডেট ছবি এখানে বসাবে *** -->
+                <img src="https://placehold.co/800x350/064e3b/ffffff?text=Map+Update+Screenshot+Here" alt="Map Update" class="w-full h-full object-cover update-img">
+                
+                <span class="absolute bottom-3 right-3 bg-black/70 text-[8px] text-white px-2.5 py-1 rounded-md font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">Map Overview Preview</span>
+            </div>
+
+            <div class="space-y-4">
+                <p id="up4Body" class="text-base md:text-lg text-gray-700 leading-relaxed font-bold text-justify">
+                    নেক্সটেরা ম্যাপের কভার ব্যালেন্সিংয়ে বড় ধরনের সংস্কার করা হয়েছে। ওপেন জোনে সহজে স্নাইপারদের টার্গেট হওয়া এড়াতে প্রয়োজনীয় গাছপালা এবং বাঙ্কারের সংখ্যা বৃদ্ধি করা হয়েছে যাতে গেমাররা প্রফেশনাল ফাইট নিতে পারে।
+                </p>
+                <div class="bg-green-50/50 rounded-2xl p-4 border border-green-100 shadow-inner">
+                    <ul id="up4PointsList" class="space-y-3.5 text-sm text-gray-800 font-bold">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> জিপওয়ে (Zipway) এর ট্রানজিশন এরিয়াতে নতুন মেটাল বাঙ্কার বসানো হয়েছে।</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> ম্যাপের অতিরিক্ত অপ্রয়োজনীয় অবজেক্ট অপ্টিমাইজ করে ডিভাইস ল্যাগ কমানো হয়েছে ২০%।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৯. ইউটিউব চ্যানেল প্রমোশন জোন (Official Link Applied) -->
+        <section class="glass-card-pro p-5 text-center shadow-lg border-2 border-red-500/40 relative">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[9px] font-black px-4 py-1 rounded-full uppercase tracking-widest shadow-md">
+                <i class="fa-brands fa-youtube mr-1.5 animate-bounce"></i> Official YouTube Source
+            </div>
+            <div class="page-creator-mark">OWNED BY MR VRYCKS YR</div>
+
+            <h4 id="ytHeader" class="text-base md:text-lg font-black text-gray-900 mt-3 mb-2">MR VRYCKS YR ইউটিউব চ্যানেলে যুক্ত হও</h4>
+            <p id="ytBody" class="text-sm text-gray-600 font-bold mb-5">ফ্রি ফায়ারের সমস্ত মেগা আপডেটের লাইভ ভিডিও প্রুফ দেখতে আজই সাবস্ক্রাইব করে বেল বাটন বাজিয়ে রাখো!</p>
+            
+            <!-- ইউটিউব বাটন (User provided link) -->
+            <a href="https://youtube.com/@mrvryksyr?si=HxLuMEuARu9iwGqy" target="_blank" class="w-full bg-red-600 hover:bg-red-700 text-white text-base font-black py-4 rounded-2xl btn-touch shadow-md flex items-center justify-center gap-2.5">
+                <i class="fa-brands fa-youtube text-xl"></i>
+                <span id="btnYtText">চ্যানেল সাবস্ক্রাইব করো</span>
+            </a>
+        </section>
+
+        <!-- ১০. ফিডব্যাক সেন্টার (Email Link Applied) -->
+        <section class="glass-card-pro p-6 border-t-4 border-t-black relative shadow-lg">
+            <div class="page-creator-mark">YEADI RAJ ADMIN PORTAL</div>
+            
+            <div class="text-center mb-5">
+                <h3 id="helpTitle" class="text-xl font-black text-gray-900">Help & Feedback Center</h3>
+                <p id="helpSub" class="text-sm text-gray-500 font-bold mt-1">যেকোনো সমস্যা অথবা ফিডব্যাক সরাসরি প্রতিষ্ঠাতা YEADI RAJ এর কাছে মেইল করো!</p>
+            </div>
+
+            <form id="creatorEmailForm" onsubmit="handleCreatorEmailSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs font-black text-gray-500 uppercase ml-1 block mb-1.5" id="labelFormName">আপনার নাম</label>
+                    <input type="text" id="formSenderName" required placeholder="আপনার পূর্ণ নাম দিন" class="w-full text-sm px-4 py-3.5 rounded-xl border border-gray-200 bg-white/75 outline-none focus:ring-2 focus:ring-blue-500 font-bold shadow-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-black text-gray-500 uppercase ml-1 block mb-1.5" id="labelFormMsg">বার্তা অথবা জিজ্ঞাসা</label>
+                    <textarea id="formSenderMsg" required rows="3.5" placeholder="রাজ ভাই, আপনার ওয়েবসাইটটা দারুণ হয়েছে..." class="w-full text-sm px-4 py-3.5 rounded-xl border border-gray-200 bg-white/75 outline-none focus:ring-2 focus:ring-blue-500 font-bold shadow-sm resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-black hover:bg-gray-900 text-white text-sm font-black py-4 rounded-xl btn-touch shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span id="btnFormSubmitText">সরাসরি ইমেইল পাঠান</span>
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ১১. ইন-পেজ কাস্টম স্লাইড নোটিফিকেশন বার -->
+    <div id="customAlertBox" class="glass-card-pro px-6 py-4 border-l-4 border-l-green-500 flex items-center gap-3 shadow-2xl w-80 max-w-full">
+        <i class="fa-solid fa-circle-check text-green-500 text-xl animate-bounce"></i>
+        <div>
+            <h5 class="text-sm font-black text-gray-900" id="alertTitle">মেইল প্রসেস হচ্ছে!</h5>
+            <p class="text-xs text-gray-600 font-bold mt-0.5" id="alertBody">আপনার ডিফল্ট মেইল অ্যাপটি ওপেন হচ্ছে।</p>
+        </div>
+    </div>
+
+    <!-- ১২. কপিরাইট ফুটার -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-[12px] font-black text-gray-800 tracking-wider">FF VRYCKS UPDATE &copy; 2026</p>
+        <p class="text-[11px] text-gray-500 mt-1 font-bold">Fully Developed & Coded by <span class="text-blue-600 font-black">YEADI RAJ</span></p>
+        <p class="text-[10px] text-gray-400 mt-1">Authorized by: MR VRYCKS YR</p>
+    </footer>
+
+    <!-- ==========================================================================
+         ১৩. জাভাস্ক্রিপ্ট ইন্টারেক্টিভ লজিক এবং ট্রান্সলেশন (JS Logic)
+         ========================================================================== -->
+    <script>
+        // --- স্মুথ হেডার ট্রানজিশন ---
+        let prevScrollPos = window.pageYOffset;
+        const mainHeader = document.getElementById('mainDynamicHeader');
+
+        window.addEventListener('scroll', () => {
+            let currentScrollPos = window.pageYOffset;
+            if (currentScrollPos > prevScrollPos && currentScrollPos > 60) {
+                mainHeader.style.transform = 'translateY(-100%)';
+            } else {
+                mainHeader.style.transform = 'translateY(0)';
+            }
+            prevScrollPos = currentScrollPos <= 0 ? 0 : currentScrollPos;
+        }, { passive: true });
+
+        // --- আল্ট্রা-সিম্পল গান ড্যামেজ ক্যালকুলেটর ---
+        const weaponDmgTable = {
+            'parafal': { old: 42, new: 48 },
+            'aug': { old: 34, new: 39 },
+            'mp40': { old: 26, new: 28 }
+        };
+
+        function runSimpleDamageCalculation() {
+            const weaponSelect = document.getElementById('calculatorWeapon').value;
+            const stats = weaponDmgTable[weaponSelect];
+
+            document.getElementById('oldDmgDisplay').innerText = stats.old;
+            document.getElementById('newDmgDisplay').innerText = stats.new;
+        }
+
+        runSimpleDamageCalculation(); // ডিফল্ট রান
+
+        // --- মাল্টি-ল্যাঙ্গুয়েজ ট্রানসলেশন ডাটাবেজ ---
+        let activeLangSetting = 'bn';
+
+        const localizationDatabase = {
+            'bn': {
+                'labelLangBtn': 'English',
+                'heroMainTitle': 'Free Fire 9th Anniversary<br><span class="text-yellow-400">মেগা আপডেটস এখানে!</span>',
+                'heroMainBody': 'হ্যালো গেমার্স! ফ্রি ফায়ারের নতুন ওবি আপডেটের একদম রিয়েল এবং অফিশিয়াল সমস্ত পরিবর্তন নিয়ে চলে এলাম আমি <span class="text-red-500 font-extrabold">YEADI RAJ</span>। কোনো ফেক বা ভুল তথ্য নয়, সম্পূর্ণ প্রুফ এবং রিয়াল ডেটা সহ ৯তম বার্ষিকীর সমস্ত মেগা আপডেট নিচে বড় বড় পয়েন্ট ও ছবির সাহায্যে বুঝিয়ে দেওয়া হলো। স্ক্রল করে সব দেখে নাও এখনই!',
+                
+                'calcHeader': 'গান ড্যামেজ কম্পারিজন (Simple Simulator)',
+                'calcSub': 'নিচের যেকোনো একটি গান সিলেক্ট করে ওবি আপডেটের আগের ও পরের লাইভ ড্যামেজ তুলনা করো!',
+                'labelOldDamage': 'আগের ড্যামেজ',
+                'labelNewDamage': 'নতুন ড্যামেজ',
+                
+                'up1Title': 'নতুন ৩ডি পার্টি লবি এবং সোশ্যাল হাব',
+                'up1Body': 'গ্রুপ বা সোলো ম্যাচের পুরনো বোরিং লবিকে এবার চিরতরে বিদায় জানান! ৯তম বার্ষিকী উপলক্ষে ফ্রি ফায়ার নিয়ে এসেছে সম্পূর্ণ ইন্টারেক্টিভ ৩ডি লবি (3D Lobby Hub)। এখানে ম্যাচের আগে গেমাররা নিজেদের ক্যারেক্টার নিয়ে অবাধে হেঁটে ঘুরে বেড়াতে পারবে এবং বন্ধুদের সাথে বিভিন্ন রিয়েল-টাইম ড্যান্স মিনি-গেম খেলতে পারবে।',
+                'up1PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> লবির ভেতরে নতুন ড্যান্স ফ্লোর জোনে গিয়ে বন্ধুদের সাথে রিয়েল-টাইম সিঙ্ক ইমোট দেওয়ার ব্যবস্থা।</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> লবির ভেতর মেমোরি কয়েন টোকেন কুড়িয়ে নিয়ে ফ্রিতে অ্যানিভার্সারি রিওয়ার্ড নেওয়ার সুযোগ।</li>',
+                
+                'up2Title': 'অস্ত্রের মেগা পরিবর্তন এবং গান ব্যালেন্সিং',
+                'up2Body': 'এই ওবি আপডেটে গেমপ্লেকে আরও ফেয়ার এবং ব্যালেন্সড করার জন্য অস্ত্রের মেটা সিস্টেমে বড় ধরনের পরিবর্তন আনা হয়েছে। বিশেষ করে প্যারাফাল গানটিকে এখন এওয়াকেন করা যাবে, যার কারণে ক্লোজ রেঞ্জে এটি গেমের অন্যতম মেটা গান হতে যাচ্ছে।',
+                'up2PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>Parafal (Awakened):</strong> পরপর ৩টি শট বডিতে লাগলে ৪র্থ শটটি এনিমিকে ডাবল ড্যামেজ আউটপুট দেবে।</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>AUG-II:</strong> লং রেঞ্জে ড্যামেজ ৫% বাড়ানো হয়েছে এবং বুলেট স্প্রে কমানো হয়েছে।</li>',
+                
+                'up3Title': 'নতুন ক্যারেক্টার রাইডেন এবং মেটা স্কিল বুস্ট',
+                'up3Body': 'স্কিল কম্বিনেশনে বৈপ্লবিক পরিবর্তন আনতে নতুন ক্যারেক্টার রাইডেন (Ryden) এর মেটা স্কিলকে সম্পূর্ণ বুস্ট করা হয়েছে। এর স্পাইডার রোবট এখন দ্রুত এনিমি ট্র্যাক করে তাদের মুভমেন্ট ৫ সেকেন্ডের জন্য জ্যাম করে দেবে।',
+                'up3PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> স্পাইডার ট্র্যাপ এখন ৩ মিটার দূর থেকে স্বয়ংক্রিয়ভাবে লক করতে পারবে।</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> এনিমিদের লকড ডাউন ডিউরেশন ৩ সেকেন্ড থেকে বাড়িয়ে ৫ সেকেন্ড করা হয়েছে।</li>',
+                
+                'up4Title': 'নেক্সটেরা ২.০ ম্যাপ এবং ওপেন কভার বুস্ট',
+                'up4Body': 'নেক্সটেরা ম্যাপের কভার ব্যালেন্সিংয়ে বড় ধরনের সংস্কার করা হয়েছে। ওপেন জোনে সহজে স্নাইপারদের টার্গেট হওয়া এড়াতে প্রয়োজনীয় গাছপালা এবং বাঙ্কারের সংখ্যা বৃদ্ধি করা হয়েছে যাতে গেমাররা প্রফেশনাল ফাইট নিতে পারে।',
+                'up4PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> জিপওয়ে (Zipway) এর ট্রানজিশন এরিয়াতে নতুন মেটাল বাঙ্কার বসানো হয়েছে।</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> ম্যাপের অতিরিক্ত অপ্রয়োজনীয় অবজেক্ট অপ্টিমাইজ করে ডিভাইস ল্যাগ কমানো হয়েছে ২০%।</li>',
+                
+                'ytHeader': 'MR VRYCKS YR ইউটিউব চ্যানেলে যুক্ত হও',
+                'ytBody': 'ফ্রি ফায়ারের সমস্ত মেগা আপডেটের লাইভ ভিডিও প্রুফ দেখতে আজই সাবস্ক্রাইব করে বেল বাটন বাজিয়ে রাখো!',
+                'btnYtText': 'চ্যানেল সাবস্ক্রাইব করো',
+                
+                'helpTitle': 'Help & Feedback Center',
+                'helpSub': 'যেকোনো সমস্যা অথবা ফিডব্যাক সরাসরি প্রতিষ্ঠাতা YEADI RAJ এর কাছে মেইল করো!',
+                'labelFormName': 'আপনার নাম',
+                'labelFormMsg': 'বার্তা অথবা জিজ্ঞাসা',
+                'btnFormSubmitText': 'সরাসরি ইমেইল পাঠান'
+            },
+            'en': {
+                'labelLangBtn': 'বাংলা',
+                'heroMainTitle': 'Free Fire 9th Anniversary<br><span class="text-yellow-400">Mega Updates are Here!</span>',
+                'heroMainBody': 'Hello Gamers! This is <span class="text-red-500 font-extrabold">YEADI RAJ</span>, bringing you 100% verified and official patch update details directly. Scroll down to discover all OB changes listed in bold points with absolute proof!',
+                
+                'calcHeader': 'Weapon Damage Comparison (Simple Simulator)',
+                'calcSub': 'Select a weapon below to compare its live damage before and after the OB update!',
+                'labelOldDamage': 'Old Damage',
+                'labelNewDamage': 'New Damage',
+                
+                'up1Title': 'New 3D Party Lobby & Social Hub',
+                'up1Body': 'Say goodbye to boring lobbies! Garena is introducing a fully immersive 3D Lobby Hub where players can walk freely and perform synced emotes with teammates.',
+                'up1PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> Redesigned dance zone floor to sync exclusive emotes with your teammates.</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-1"></i> Pick up secret tokens on lobby ground to redeem mega bundles.</li>',
+                
+                'up2Title': 'Weapon Master Changes & Buff System',
+                'up2Body': 'To maintain balanced gameplay, meta weapon systems have received major stats scaling. Certain weapons got buffed while others got nerfed in terms of firing range.',
+                'up2PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>Parafal (Awakened):</strong> Land 3 consecutive body hits, and the 4th shot will deliver a double damage output.</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i> <strong>AUG-II:</strong> Firing bullet dispersion heavily reduced with a 5% damage boost.</li>',
+                
+                'up3Title': 'New Hero Ryden & Meta Skill Overhaul',
+                'up3Body': 'The scientific prodigy Ryden\'s tactical skill has been enhanced significantly. Mid-match active/passive system upgrades are now live for competitive plays.',
+                'up3PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> Ryden\'s spider trap can now lock targets from a distance of up to 3 meters further.</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-shield text-yellow-500 mt-1"></i> Movement restriction duration on enemies increased from 3s to 5s.</li>',
+                
+                'up4Title': 'Nexterra 2.0 Strategic Map Redesign',
+                'up4Body': 'Additional cover elements have been strategically added in open fields to counter toxic sniping and promote healthy close-quarter combat.',
+                'up4PointsList': '<li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> Added heavy metallic bunkers around the critical Zipway transition line.</li><li class="flex items-start gap-2.5"><i class="fa-solid fa-tree text-green-600 mt-1"></i> Heavy graphic rendering code optimized to reduce engine lags by 20%.</li>',
+                
+                'ytHeader': 'Join MR VRYCKS YR YouTube Channel',
+                'ytBody': 'To watch live proof videos of all OB updates, subscribe and click the bell button today!',
+                'btnYtText': 'Subscribe to YouTube Channel',
+                
+                'helpTitle': 'Help & Feedback Center',
+                'helpSub': 'If you face any issues, send an email directly to founder YEADI RAJ.',
+                'labelFormName': 'Your Name',
+                'labelFormMsg': 'Your Message/Query',
+                'btnFormSubmitText': 'Send Direct Email'
+            }
+        };
+
+        function toggleTranslationSystem() {
+            activeLangSetting = activeLangSetting === 'bn' ? 'en' : 'bn';
+            
+            document.getElementById('labelLangBtn').innerText = localizationDatabase[activeLangSetting].labelLangBtn;
+            
+            const keys = Object.keys(localizationDatabase[activeLangSetting]);
+            keys.forEach(key => {
+                const node = document.getElementById(key);
+                if (node) {
+                    node.innerHTML = localizationDatabase[activeLangSetting][key];
+                }
+            });
+
+            const formSenderName = document.getElementById('formSenderName');
+            const formSenderMsg = document.getElementById('formSenderMsg');
+
+            if (activeLangSetting === 'en') {
+                formSenderName.placeholder = "Enter your full name";
+                formSenderMsg.placeholder = "Hi Raj, I really love your website...";
+            } else {
+                formSenderName.placeholder = "আপনার পূর্ণ নাম দিন";
+                formSenderMsg.placeholder = "রাজ ভাই, আপনার ওয়েবসাইটটা দারুণ হয়েছে...";
+            }
+        }
+
+        // --- কাস্টম অ্যালার্ট বক্স ---
+        function triggerInPageAlert(title, message) {
+            const alertBox = document.getElementById('customAlertBox');
+            document.getElementById('alertTitle').innerText = title;
+            document.getElementById('alertBody').innerText = message;
+            
+            alertBox.classList.add('show');
+            setTimeout(() => { alertBox.classList.remove('show'); }, 3500);
+        }
+
+        // --- অফিশিয়াল জিমেইলে সেন্ড করার লজিক ---
+        function handleCreatorEmailSubmit(event) {
+            event.preventDefault();
+            const senderName = document.getElementById('formSenderName').value.trim();
+            const senderMessage = document.getElementById('formSenderMsg').value.trim();
+
+            // এখানে তোমার দেওয়া জিমেইল বসানো হয়েছে
+            const targetAdminMail = "mryeadiraj@gmail.com"; 
+            const mailSubject = encodeURIComponent(`FF VRYCKS UPDATE Feedback - From ${senderName}`);
+            const mailBody = encodeURIComponent(`Hi Yeadi Raj,\n\nI am ${senderName}.\n\nMessage:\n"${senderMessage}"\n\nSent via FF VRYCKS Portal.`);
+
+            // জিমেইল অ্যাপ ওপেন করা
+            window.location.href = `mailto:${targetAdminMail}?subject=${mailSubject}&body=${mailBody}`;
+
+            triggerInPageAlert(
+                activeLangSetting === 'bn' ? "ইমেইল প্রসেস হচ্ছে!" : "Processing Email!",
+                activeLangSetting === 'bn' ? "তোমার জিমেইল অ্যাপটি ওপেন হচ্ছে।" : "Opening your Gmail app."
+            );
+
+            setTimeout(() => { document.getElementById('creatorEmailForm').reset(); }, 1500);
+        }
+    </script>
+</body>
+</html>
+
+
+```
